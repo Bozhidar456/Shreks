@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Приключенията на Шрек: Мултивселената</title>
+    <link href="https://fonts.googleapis.com/css2?family=Macondo&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            background: #1a2418;
+            font-family: 'Lora', serif;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .book {
+            background: #f4e8c1;
+            background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+            width: 100%;
+            max-width: 650px;
+            height: 92vh;
+            max-height: 850px;
+            border-radius: 10px;
+            border-left: 12px solid #3d2611;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .page-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 30px 25px;
+            scrollbar-width: thin;
+            scrollbar-color: #8b4513 transparent;
+        }
+
+        .page-container::-webkit-scrollbar { width: 4px; }
+        .page-container::-webkit-scrollbar-thumb { background: #8b4513; border-radius: 10px; }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Macondo', cursive;
+            color: #4a6b00;
+            font-size: 2.5em;
+            text-align: center;
+            margin-top: 25%;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Macondo', cursive;
+            color: #5B8C00;
+            font-size: 1.8em;
+            border-bottom: 2px dashed rgba(139, 69, 19, 0.3);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #2c1e16;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .game-link-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .game-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #7aa800, #5B8C00);
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-family: 'Macondo', cursive;
+            font-size: 1.3em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid #3d5e00;
+            transition: transform 0.2s;
+        }
+
+        .game-link:active { transform: scale(0.95); }
+
+        .controls {
+            background: rgba(139, 69, 19, 0.08);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(139, 69, 19, 0.2);
+        }
+
+        button {
+            background: #4a2e15;
+            color: #f4e8c1;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-family: 'Lora', serif;
+        }
+
+        button:disabled { background: #bcaea0; color: #7a6b5d; cursor: not-allowed; }
+
+        .page-num {
+            font-family: 'Macondo', cursive;
+            font-weight: bold;
+            color: #5c4a3d;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 450px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.5em; }
+            p { font-size: 1em; }
+            .page-container { padding: 20px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book">
+        <div class="page-container" id="bookContent">
+            
+            <div class="page active" id="page-1">
+                <h1>Хрониките на Шрек:<br>Разкъсаната Мултивселена</h1>
+                <p style="text-align: center; font-style: italic; margin-top: 30px; font-size: 1.3em;">Една приказка за кал, магия и седем невъзможни измерения.</p>
+                <div style="text-align: center; margin-top: 60px; font-size: 3em;">🧙‍♂️✨</div>
+            </div>
+
+            <div class="page" id="page-2">
+                <h2>Денят, в който блатото изчезна</h2>
+                <p>Беше перфектен вторник. Слънцето грееше слабо през гъстите клони, калта бълбукаше с онзи успокояващ аромат, а Шрек тъкмо се беше настанил в любимото си кресло. Магарето го нямаше, което правеше тишината още по-сладка.</p>
+                <p>Но изведнъж небето се оцвети в крещящо лилаво. Земята се разтресе, а въздухът се изпълни със звук на счупено стъкло. Зъл магьосник беше разкъсал пространството! Пред очите на Шрек, неговата кална баня и любимият му пън бяха засмукани в светещ портал.</p>
+                <p>"НЕ И МОЕТО БЛАТО!" – изрева огърът и скочи в бездната. За да възстанови дома си, той трябваше да събере седем магически фрагмента от седем луди измерения.</p>
+            </div>
+
+            <div class="page" id="page-3">
+                <h2>Измерение 1: Безкрайният спринт</h2>
+                <p>Шрек вече не беше триизмерен! Светът беше плосък като палачинка, а земята под краката му започна да се движи сама. Той нямаше избор, освен да започне да тича.</p>
+                <p>Всяка секунда се появяваха нови препятствия – дълбоки пропасти и остри шипове. "Мразя сутрешния джогинг!" – мърмореше той, докато прескачаше поредната яма, устремен към първия фрагмент.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/shrek/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-4">
+                <h2>Измерение 2: Супер Шрек Брос</h2>
+                <p>Вторият портал го изплю в свят от пиксели. Навсякъде имаше гигантски зелени тръби и летящи блокове. Шрек погледна ръцете си – те бяха ръбести и пикселизирани.</p>
+                <p>Тук трябваше да скача високо и да разбива блокове с глава. Чувстваше се като герой в стара видеоигра, но целта му беше съвсем реална – фрагмент номер две се криеше в края на това ниво.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/super-Shrek-bros/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-5">
+                <h2>Измерение 3: Стената на илюзиите</h2>
+                <p>Шрек се озова пред масивна, неоново светеща стена от тухли. Тя преграждаше целия му път напред и не можеше да бъде разбита с обикновена сила.</p>
+                <p>Той откри магическа платформа и светещо кълбо енергия. Плъзгайки платформата, той отразяваше кълбото право в тухлите. С всеки удар стената се рушеше парче по парче. Това изискваше концентрация, която Шрек рядко използваше.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/Shrek-breakout/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-6">
+                <h2>Измерение 4: Космическата одисея</h2>
+                <p>Въздухът изчезна. Шрек се озова в пилотската кабина на малък космически кораб. През стъклото виждаше флотилия от вражески кораби, насочващи се към него!</p>
+                <p>Той натисна червения бутон и лазерите се активираха. Това беше битка за оцеляване. Трябваше да маневрира сред астероиди и да унищожи противниците, за да освободи пътя към четвъртия фрагмент.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/Shrek-Blast/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-7">
+                <h2>Измерение 5: Кубичният хаос</h2>
+                <p>Този свят беше направен от кубчета. Дърветата, земята и дори слънцето бяха идеални квадрати. Всичко можеше да бъде разрушено и построено наново.</p>
+                <p>Слънцето залязваше бързо и започнаха да се чуват зловещи звуци на квадратни чудовища. Шрек трябваше бързо да събере дърва и камък, за да си построи убежище преди настъпването на нощта.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/Shrek-craft/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-8">
+                <h2>Измерение 6: Неоновият лабиринт</h2>
+                <p>Шрек беше телепортиран в тъмен лабиринт със светещи сини стени. Пода беше осеян с жълти точки, а стомахът му изкъркори. Той започна да ги яде една по една.</p>
+                <p>Но не беше сам. Четири цветни призрака започнаха да го преследват безмилостно. Огърът трябваше да бъде хитър, за да изяде всичко и да отвори вратата към следващото ниво.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/Shrek-Man/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-9">
+                <h2>Измерение 7: Гравитационен абсурд</h2>
+                <p>Последното изпитание! Шрек откри, че ако маха бясно с ръце, може да се издига във въздуха. Пред него се простираше безкрайна редица от зелени тръби.</p>
+                <p>Той трябваше да таймира всяко "пърхане" перфектно, за да се промуши през тесните пролуки. Беше изнервящо, но последният фрагмент от блатото блестеше точно там, накрая на пътя.</p>
+                <div class="game-link-container">
+                    <a href="https://bozhidar456.github.io/Flapy-shrek/" target="_blank" class="game-link">ВЛЕЗ В ИГРАТА</a>
+                </div>
+            </div>
+
+            <div class="page" id="page-10">
+                <h2>Завръщане в блатото</h2>
+                <p>С последния сграбчен фрагмент, мултивселената се завъртя в ослепителна светлина. Шрек затвори очи и когато ги отвори, усети нещо меко и топло под себе си. Беше паднал в най-хубавата локва кал в света.</p>
+                <p>Къщата му беше там, дърветата бяха нормални и най-важното... беше тихо. Огърът се изправи, отърси малко кал от жилетката си и се запъти към любимото си кресло.</p>
+                <p>Блатото отново беше само негово и никой не можеше да му го отнеме.</p>
+                <h2 style="text-align: center; border: none; font-size: 2.5em; margin-top: 40px;">КРАЙ ♥️</h2>
+            </div>
+
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" onclick="changePage(-1)">◀ НАЗАД</button>
+            <span class="page-num" id="pageDisplay">1 / 10</span>
+            <button id="nextBtn" onclick="changePage(1)">НАПРЕД ▶</button>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 10;
+
+        function changePage(step) {
+            if (current + step >= 1 && current + step <= total) {
+                document.getElementById('page-' + current).classList.remove('active');
+                current += step;
+                document.getElementById('page-' + current).classList.add('active');
+                document.getElementById('pageDisplay').innerText = current + ' / ' + total;
+                
+                document.getElementById('bookContent').scrollTop = 0;
+
+                document.getElementById('prevBtn').disabled = (current === 1);
+                document.getElementById('nextBtn').disabled = (current === total);
+            }
+        }
+        
+        document.getElementById('prevBtn').disabled = true;
+    </script>
+</body>
+</html>
+
